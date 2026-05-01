@@ -1,0 +1,123 @@
+{
+  "name": "retoura",
+  "displayName": "Retoura",
+  "description": "Local-first reverse logistics workbench for household online returns in VS Code.",
+  "version": "0.1.0",
+  "publisher": "mojomast",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "returns",
+    "reverse logistics",
+    "refunds",
+    "household",
+    "rma"
+  ],
+  "activationEvents": [
+    "onView:retouraReturns",
+    "onCommand:retoura.addReturn",
+    "onCommand:retoura.openDashboard",
+    "onCommand:retoura.exportEvidencePacket",
+    "onCommand:retoura.markHandoff",
+    "onCommand:retoura.seedExample",
+    "onCommand:retoura.refresh"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "retoura.addReturn",
+        "title": "Retoura: Add Return",
+        "category": "Retoura"
+      },
+      {
+        "command": "retoura.openDashboard",
+        "title": "Retoura: Open Dashboard",
+        "category": "Retoura"
+      },
+      {
+        "command": "retoura.exportEvidencePacket",
+        "title": "Retoura: Export Evidence Packet",
+        "category": "Retoura"
+      },
+      {
+        "command": "retoura.markHandoff",
+        "title": "Retoura: Mark Handoff Complete",
+        "category": "Retoura"
+      },
+      {
+        "command": "retoura.seedExample",
+        "title": "Retoura: Seed Example Return",
+        "category": "Retoura"
+      },
+      {
+        "command": "retoura.refresh",
+        "title": "Retoura: Refresh Returns",
+        "category": "Retoura"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "retoura",
+          "title": "Retoura",
+          "icon": "resources/retoura.svg"
+        }
+      ]
+    },
+    "views": {
+      "retoura": [
+        {
+          "id": "retouraReturns",
+          "name": "Return Pipeline"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "retoura.addReturn",
+          "when": "view == retouraReturns",
+          "group": "navigation"
+        },
+        {
+          "command": "retoura.refresh",
+          "when": "view == retouraReturns",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "retoura.markHandoff",
+          "when": "view == retouraReturns && viewItem == retouraReturnItem",
+          "group": "inline"
+        },
+        {
+          "command": "retoura.exportEvidencePacket",
+          "when": "view == retouraReturns && viewItem == retouraReturnItem",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && mocha --ui tdd \"out/test/**/*.test.js\"",
+    "package": "npm run compile && npm test",
+    "check": "npm run compile && npm test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.0",
+    "mocha": "^10.0.0",
+    "typescript": "^5.3.0"
+  }
+}

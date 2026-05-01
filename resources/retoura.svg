@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Retoura">
+  <rect width="128" height="128" rx="24" fill="#2f6fed"/>
+  <path d="M36 38h42c14 0 25 11 25 25s-11 25-25 25H54" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M53 24 31 38l22 14" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 61 96 75 72 89 48 75z" fill="#9dd7ff"/>
+  <path d="M48 75v18l24 14 24-14V75" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+</svg>
